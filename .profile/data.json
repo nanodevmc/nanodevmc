@@ -1,13 +1,13 @@
 {
- "key": "90629d1a",
- "stars": 3,
- "contributions": 526,
+ "key": "fa63fcb0",
+ "stars": 4,
+ "contributions": 538,
  "repos": 4,
  "followers": 0,
  "languages": [
   [
    "C++",
-   39691269
+   39695771
   ],
   [
    "Python",
@@ -31,7 +31,7 @@
   ],
   [
    "Rust",
-   213523
+   218173
   ]
  ],
  "days": [
@@ -121,40 +121,66 @@
     "today": false
    },
    {
-    "c": 10,
+    "c": 19,
     "day": 1,
+    "today": false
+   },
+   {
+    "c": 3,
+    "day": 2,
     "today": true
    },
-   null,
    null,
    null,
    null
   ]
  ],
  "streak": {
-  "current": 6,
+  "current": 7,
   "longest": 29
  },
  "pins": [
   {
    "name": "oxDesktop",
    "url": "https://github.com/nanodevmc/oxDesktop",
-   "text": "New client based for AyuGram & exDesktop. This is open source project",
+   "text": "New client based for AyuGram & exDesktop and TDesktop",
    "fork": false,
-   "stars": 2,
+   "stars": 3,
    "language": "C++",
-   "topics": []
+   "topics": [
+    "ayugram",
+    "ayugram-pc",
+    "ayugram-windows",
+    "cpp",
+    "cpp17",
+    "exteragram",
+    "popular",
+    "popularity",
+    "rust",
+    "rust-community"
+   ]
   }
  ],
  "all": [
   {
    "name": "oxDesktop",
    "url": "https://github.com/nanodevmc/oxDesktop",
-   "text": "New client based for AyuGram & exDesktop. This is open source project",
+   "text": "New client based for AyuGram & exDesktop and TDesktop",
    "fork": false,
-   "stars": 2,
+   "stars": 3,
    "language": "C++",
-   "topics": []
+   "topics": [
+    "ayugram",
+    "ayugram-pc",
+    "ayugram-windows",
+    "cpp",
+    "cpp17",
+    "exteragram",
+    "popular",
+    "popularity",
+    "rust",
+    "rust-community"
+   ]
   },
   {
    "name": "NanoDecompiler",

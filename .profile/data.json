@@ -1,17 +1,17 @@
 {
- "key": "241f3482",
+ "key": "daeb2302",
  "stars": 4,
- "contributions": 632,
+ "contributions": 651,
  "repos": 3,
  "followers": 0,
  "languages": [
   [
    "C++",
-   39732867
+   39832987
   ],
   [
    "Python",
-   1298861
+   1346233
   ],
   [
    "TypeScript",
@@ -23,11 +23,11 @@
   ],
   [
    "CMake",
-   238673
+   238735
   ],
   [
    "Rust",
-   218314
+   224934
   ],
   [
    "Kotlin",
@@ -141,7 +141,7 @@
     "today": false
    },
    {
-    "c": 34,
+    "c": 53,
     "day": 5,
     "today": true
    }
@@ -163,13 +163,13 @@
     "ayugram",
     "ayugram-pc",
     "ayugram-windows",
-    "cpp",
-    "cpp17",
     "exteragram",
     "popular",
     "popularity",
     "rust",
-    "rust-community"
+    "rust-community",
+    "rust-lang",
+    "telegram"
    ]
   }
  ],
@@ -185,13 +185,13 @@
     "ayugram",
     "ayugram-pc",
     "ayugram-windows",
-    "cpp",
-    "cpp17",
     "exteragram",
     "popular",
     "popularity",
     "rust",
-    "rust-community"
+    "rust-community",
+    "rust-lang",
+    "telegram"
    ]
   },
   {

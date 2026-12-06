@@ -1,17 +1,17 @@
 {
- "key": "acc31441",
+ "key": "799db9bf",
  "stars": 4,
- "contributions": 652,
- "repos": 3,
+ "contributions": 697,
+ "repos": 4,
  "followers": 0,
  "languages": [
   [
    "C++",
-   39832987
+   39843725
   ],
   [
    "Python",
-   1346233
+   1337045
   ],
   [
    "TypeScript",
@@ -67,24 +67,24 @@
     "today": false
    },
    {
-    "c": 37,
+    "c": 42,
     "day": 28,
     "today": false
    }
   ],
   [
    {
-    "c": 40,
+    "c": 42,
     "day": 29,
     "today": false
    },
    {
-    "c": 51,
+    "c": 54,
     "day": 30,
     "today": false
    },
    {
-    "c": 30,
+    "c": 32,
     "day": 1,
     "today": false
    },
@@ -94,7 +94,7 @@
     "today": false
    },
    {
-    "c": 18,
+    "c": 22,
     "day": 3,
     "today": false
    },
@@ -104,14 +104,14 @@
     "today": false
    },
    {
-    "c": 53,
+    "c": 55,
     "day": 5,
     "today": false
    }
   ],
   [
    {
-    "c": 1,
+    "c": 26,
     "day": 6,
     "today": true
    },
@@ -176,6 +176,15 @@
    "text": "⚡ Сверхбыстрый и точный Java-декомпилятор и деобфускатор Bukkit/Paper плагинов, ресурс-паков и модов (C++20, Electron/Liquid Glass, Android)",
    "fork": false,
    "stars": 1,
+   "language": "C++",
+   "topics": []
+  },
+  {
+   "name": "lib_ui",
+   "url": "https://github.com/nanodevmc/lib_ui",
+   "text": "GUI controls library.",
+   "fork": true,
+   "stars": 0,
    "language": "C++",
    "topics": []
   },

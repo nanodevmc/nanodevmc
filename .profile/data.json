@@ -1,17 +1,17 @@
 {
- "key": "f810c8ec",
- "stars": 7,
- "contributions": 975,
- "repos": 4,
+ "key": "c57118e0",
+ "stars": 8,
+ "contributions": 984,
+ "repos": 5,
  "followers": 0,
  "languages": [
   [
    "C++",
-   47195747
+   47208771
   ],
   [
    "Python",
-   1857997
+   1859318
   ],
   [
    "TypeScript",
@@ -27,7 +27,7 @@
   ],
   [
    "Rust",
-   256485
+   282917
   ],
   [
    "Kotlin",
@@ -35,43 +35,6 @@
   ]
  ],
  "days": [
-  [
-   {
-    "c": 9,
-    "day": 22,
-    "today": false
-   },
-   {
-    "c": 6,
-    "day": 23,
-    "today": false
-   },
-   {
-    "c": 2,
-    "day": 24,
-    "today": false
-   },
-   {
-    "c": 0,
-    "day": 25,
-    "today": false
-   },
-   {
-    "c": 8,
-    "day": 26,
-    "today": false
-   },
-   {
-    "c": 5,
-    "day": 27,
-    "today": false
-   },
-   {
-    "c": 42,
-    "day": 28,
-    "today": false
-   }
-  ],
   [
    {
     "c": 42,
@@ -141,10 +104,23 @@
     "today": false
    },
    {
-    "c": 1,
+    "c": 10,
     "day": 12,
-    "today": true
+    "today": false
    }
+  ],
+  [
+   {
+    "c": 0,
+    "day": 13,
+    "today": true
+   },
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
   ]
  ],
  "streak": {
@@ -193,6 +169,15 @@
     "rust-lang",
     "telegram"
    ]
+  },
+  {
+   "name": "dupfind",
+   "url": "https://github.com/nanodevmc/dupfind",
+   "text": "A simple golang program for find duplicates",
+   "fork": false,
+   "stars": 1,
+   "language": "Go",
+   "topics": []
   },
   {
    "name": "NanoDecompiler",

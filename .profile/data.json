@@ -1,29 +1,29 @@
 {
- "key": "c09f590a",
+ "key": "a79e5490",
  "stars": 8,
- "contributions": 1037,
- "repos": 5,
+ "contributions": 1055,
+ "repos": 6,
  "followers": 0,
  "languages": [
   [
    "C++",
-   47226300
+   47839292
   ],
   [
    "Python",
-   1863080
+   2736296
   ],
   [
    "TypeScript",
-   1016848
-  ],
-  [
-   "CMake",
-   332768
+   1047057
   ],
   [
    "Objective-C++",
-   325777
+   370670
+  ],
+  [
+   "CMake",
+   340894
   ],
   [
    "Rust",
@@ -116,7 +116,7 @@
     "today": false
    },
    {
-    "c": 23,
+    "c": 41,
     "day": 14,
     "today": true
    },
@@ -190,6 +190,15 @@
    "fork": false,
    "stars": 1,
    "language": "C++",
+   "topics": []
+  },
+  {
+   "name": "Caolis",
+   "url": "https://github.com/nanodevmc/Caolis",
+   "text": "Fast account-free music player built with Go",
+   "fork": false,
+   "stars": 0,
+   "language": "Java",
    "topics": []
   },
   {

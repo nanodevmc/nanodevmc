@@ -1,13 +1,13 @@
 {
- "key": "e98dccd5",
- "stars": 9,
- "contributions": 1245,
+ "key": "9ac9a861",
+ "stars": 10,
+ "contributions": 1246,
  "repos": 6,
  "followers": 0,
  "languages": [
   [
    "C++",
-   47977595
+   47977592
   ],
   [
    "Python",
@@ -19,11 +19,11 @@
   ],
   [
    "Go",
-   764931
+   768022
   ],
   [
    "Kotlin",
-   381315
+   382368
   ],
   [
    "Objective-C++",
@@ -111,7 +111,7 @@
   ],
   [
    {
-    "c": 27,
+    "c": 28,
     "day": 20,
     "today": true
    },
@@ -133,7 +133,7 @@
    "url": "https://github.com/nanodevmc/oxDesktop",
    "text": "New client based for AyuGram & exDesktop and TDesktop",
    "fork": false,
-   "stars": 6,
+   "stars": 7,
    "language": "C++",
    "topics": [
     "ayugram",
@@ -155,7 +155,7 @@
    "url": "https://github.com/nanodevmc/oxDesktop",
    "text": "New client based for AyuGram & exDesktop and TDesktop",
    "fork": false,
-   "stars": 6,
+   "stars": 7,
    "language": "C++",
    "topics": [
     "ayugram",

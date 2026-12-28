@@ -30,7 +30,7 @@ I’m especially interested in how motion and sound change the feel of an interf
 
 1,586 contributions in the year through 2026-12-28. Current streak 24 days, best 29 days. 12 stars across 6 public repositories.
 
-**[oxDesktop](https://github.com/nanodevmc/oxDesktop)** · 9 stars · [v7.5.1](https://github.com/nanodevmc/oxDesktop/releases/latest) · 652 stable app package downloads · [CI success](https://github.com/nanodevmc/oxDesktop/actions/runs/52242590270) · [2026-12-28](https://github.com/nanodevmc/oxDesktop/commit/c59ad9472a7ecc0923c3da4f18428418abee0ba1)
+**[oxDesktop](https://github.com/nanodevmc/oxDesktop)** · 9 stars · [v7.5.1](https://github.com/nanodevmc/oxDesktop/releases/latest) · 654 stable app package downloads · [CI success](https://github.com/nanodevmc/oxDesktop/actions/runs/52242590270) · [2026-12-28](https://github.com/nanodevmc/oxDesktop/commit/c59ad9472a7ecc0923c3da4f18428418abee0ba1)
 
 **[Caolis](https://github.com/nanodevmc/Caolis)** · 1 stars · [CI success](https://github.com/nanodevmc/Caolis/actions/runs/52180121417) · [2026-12-27](https://github.com/nanodevmc/Caolis/commit/c508094fb5fe26e10026d180ec5fd82b0b120736)
 

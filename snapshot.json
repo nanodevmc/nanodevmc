@@ -10,11 +10,11 @@
   "languages": [
     [
       "C++",
-      48432955
+      48433312
     ],
     [
       "Python",
-      3650003
+      3649352
     ],
     [
       "TypeScript",
@@ -1579,7 +1579,7 @@
   "projects": {
     "oxDesktop": {
       "tag": "v7.5.1",
-      "downloads": 652,
+      "downloads": 654,
       "build": "success",
       "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52242590270",
       "date": "2026-12-28",

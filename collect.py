@@ -28,13 +28,17 @@ def pages(url):
 
 def project(name):
     url = f'{ROOT}/{name}'
-    releases = [r for r in pages(url + '/releases') if not r['draft']]
-    latest = next((r for r in releases if not r['prerelease']), None)
+    releases = [r for r in pages(url + '/releases') if not r['draft'] and not r['prerelease']]
+    latest = next(iter(releases), None)
     runs = get(url + '/actions/runs?branch=main&per_page=25')['workflow_runs']
     run = next((r for r in runs if re.search('build|ci\\b|release|compile', r['name'], re.I)), None)
     commit = get(url + '/commits/main')
     return dict(tag=latest['tag_name'] if latest else None,
-                downloads=sum(a['download_count'] for r in releases for a in r['assets']),
+                downloads=sum(a['download_count'] for r in releases for a in r['assets']
+                              if name == 'oxDesktop' and re.fullmatch(
+                                  r'oxDesktop-(?:setup-(?:linux-)?x64[.][0-9.]+(?:[.]exe)?|'
+                                  r'portable-x64[.][0-9.]+[.]zip|linux-x64[.][0-9.]+[.](?:AppImage|tar[.]gz))',
+                                  a['name'])),
                 build=(run['conclusion'] or run['status']) if run else None,
                 run=run['html_url'] if run else None,
                 date=commit['commit']['committer']['date'][:10], sha=commit['sha'])

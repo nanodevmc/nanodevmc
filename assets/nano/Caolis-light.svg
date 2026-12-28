@@ -1,22 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240">
 <style>
-text{font-family:Arial,sans-serif}
-@media (prefers-reduced-motion:no-preference){
-.spin{animation:turn 45s linear infinite;transform-origin:697px 110px}
-.line{animation:cycle 16s infinite}
-@keyframes turn{to{transform:rotate(360deg)}}
-@keyframes cycle{0%,21%{opacity:1}24%,99%{opacity:0}100%{opacity:1}}
+text{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}
+@media(prefers-reduced-motion:no-preference){
+.flight{transform-box:fill-box;transform-origin:center;animation:fly 2s ease-out}
+@keyframes fly{from{transform:translate(-24px,10px)}}
 }
 </style>
-<rect width="800" height="240" rx="36" fill="#f0eaff"/>
-
-<image x="28" y="24" width="84" height="84" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5DYW9saXMgc291bmQgbWFyazwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbWUiIHgxPSIxMiIgeTE9IjE2IiB4Mj0iODAiIHkyPSI4MyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRDdGRjc5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkxRDYwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjkwIiBoZWlnaHQ9IjkwIiByeD0iMjgiIGZpbGw9IiMxNTE4MEYiLz4KICA8cGF0aCBkPSJNNjkuOCAyOS44QTI4IDI4IDAgMSAwIDY5LjggNjYuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2xpbWUpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNy41Ii8+CiAgPHBhdGggZD0iTTQwIDM2djI0TTUyIDI3djQyTTY0IDM2djI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNFN0ZGQUQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPC9zdmc+Cg=="/>
-<text x="125" y="82" font-size="46" fill="#311b12" font-weight="600">Caolis</text>
-<text x="36" y="155" font-size="30" fill="#5b3498" font-weight="600">Music player</text>
-<text x="36" y="201" font-size="25" fill="#311b12" font-weight="400">Windows  /  Android</text>
-<rect x="418" y="16" width="366" height="208" rx="28" fill="#17191a"/>
-<text x="448" y="61" font-size="22" fill="#dcff84" font-weight="600">MY WAVE</text>
-<rect x="448" y="107.0" width="6" height="20" rx="3" fill="#dcff84"/><rect x="458" y="100.0" width="6" height="34" rx="3" fill="#dcff84"/><rect x="468" y="91.0" width="6" height="52" rx="3" fill="#dcff84"/><rect x="478" y="95.5" width="6" height="43" rx="3" fill="#dcff84"/><rect x="488" y="106.0" width="6" height="22" rx="3" fill="#dcff84"/><rect x="498" y="108.0" width="6" height="18" rx="3" fill="#dcff84"/><rect x="508" y="97.0" width="6" height="40" rx="3" fill="#dcff84"/><rect x="518" y="85.0" width="6" height="64" rx="3" fill="#dcff84"/><rect x="528" y="78.0" width="6" height="78" rx="3" fill="#dcff84"/><rect x="538" y="92.0" width="6" height="50" rx="3" fill="#dcff84"/><rect x="548" y="105.0" width="6" height="24" rx="3" fill="#dcff84"/><rect x="558" y="102.0" width="6" height="30" rx="3" fill="#dcff84"/><rect x="568" y="93.0" width="6" height="48" rx="3" fill="#dcff84"/><rect x="578" y="99.0" width="6" height="36" rx="3" fill="#dcff84"/><rect x="588" y="106.0" width="6" height="22" rx="3" fill="#dcff84"/><rect x="598" y="100.0" width="6" height="34" rx="3" fill="#dcff84"/><rect x="608" y="88.0" width="6" height="58" rx="3" fill="#dcff84"/><rect x="618" y="84.0" width="6" height="66" rx="3" fill="#aa96e4"/><rect x="628" y="96.0" width="6" height="42" rx="3" fill="#aa96e4"/><rect x="638" y="108.0" width="6" height="18" rx="3" fill="#aa96e4"/><rect x="648" y="102.0" width="6" height="30" rx="3" fill="#aa96e4"/><rect x="658" y="93.0" width="6" height="48" rx="3" fill="#aa96e4"/><rect x="668" y="101.0" width="6" height="32" rx="3" fill="#aa96e4"/><rect x="678" y="110.0" width="6" height="14" rx="3" fill="#aa96e4"/><rect x="688" y="105.0" width="6" height="24" rx="3" fill="#aa96e4"/><rect x="698" y="96.0" width="6" height="42" rx="3" fill="#aa96e4"/><rect x="708" y="90.0" width="6" height="54" rx="3" fill="#aa96e4"/><rect x="718" y="102.0" width="6" height="30" rx="3" fill="#aa96e4"/><rect x="728" y="107.0" width="6" height="20" rx="3" fill="#aa96e4"/><rect x="738" y="109.0" width="6" height="16" rx="3" fill="#aa96e4"/><rect x="748" y="112.0" width="6" height="10" rx="3" fill="#aa96e4"/>
-<path fill="#dcff84" d="M449 174v26l22-13Z"/>
-<text x="495" y="195" font-size="22" fill="#ede5ff" font-weight="400">Player concept</text>
+<rect width="800" height="240" fill="#d4eee4"/>
+<circle cx="683" cy="120" r="180" fill="#121d31"/><circle cx="683" cy="120" r="85" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="93" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="101" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="109" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="117" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="125" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="133" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="141" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="149" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="157" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="165" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="173" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="72" fill="#92e2b9"/><circle cx="683" cy="120" r="13" fill="#121d31"/>
+<text x="38" y="150" font-size="89" fill="#242543">Caolis</text>
 </svg>

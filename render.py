@@ -1,6 +1,5 @@
 """Generate README and both color schemes offline from snapshot.json."""
 import json
-from base64 import b64encode
 from itertools import groupby
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -15,152 +14,131 @@ runs = [len(list(group)) if active else 0
 current = runs[-1] or (runs[-2] if days[-2][1] != '0' else 0)
 
 
-def image(name, x, y, w, h):
-    payload = b64encode((OUT / name).read_bytes()).decode()
-    mime = 'svg+xml' if name.endswith('.svg') else 'png'
-    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/{mime};base64,{payload}"/>'
-
-
-def label(x, y, value, size, color, weight=600):
-    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(str(value))}</text>'
-
-
-def panel(name, height, bg, content):
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="{height}" viewBox="0 0 800 {height}">
+def save(name, height, art):
+    (OUT / f'{name}-{theme}.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="{height}" viewBox="0 0 800 {height}">
 <style>
-text{{font-family:Arial,sans-serif}}
-@media (prefers-reduced-motion:no-preference){{
-.spin{{animation:turn 45s linear infinite;transform-origin:697px 110px}}
-.line{{animation:cycle 16s infinite}}
-@keyframes turn{{to{{transform:rotate(360deg)}}}}
-@keyframes cycle{{0%,21%{{opacity:1}}24%,99%{{opacity:0}}100%{{opacity:1}}}}
+text{{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}}
+@media(prefers-reduced-motion:no-preference){{
+.flight{{transform-box:fill-box;transform-origin:center;animation:fly 2s ease-out}}
+@keyframes fly{{from{{transform:translate(-24px,10px)}}}}
 }}
 </style>
-<rect width="800" height="{height}" rx="36" fill="{bg}"/>
-{content}
-</svg>
-'''
-    (OUT / f'{name}-{theme}.svg').write_text(svg)
+{art}
+</svg>''')
+
+
+def plane(x,y,scale):
+    return f'''<g transform="translate({x} {y}) scale({scale})">
+<g class="flight">
+<path stroke="#e36636" stroke-width="1" fill="#fffbeb" d="M0 39 150 0 89 92 64 58Z"/>
+<path fill="#ffb772" d="M64 58 150 0 48 53 45 80Z"/>
+<path fill="#b44936" d="M45 80 64 58 71 68Z"/>
+</g></g>'''
 
 
 def draw(dark):
-    ink, bg, orange, purple = (('#fff3ed','#241a18','#ffab76','#cebaff') if dark
-                               else ('#311b12','#ffede2','#9e3400','#5b3498'))
-    petals = ''.join(f'<rect x="675" y="-25" width="44" height="135" rx="22" transform="rotate({a} 697 110)"/>'
-                     for a in range(0, 360, 20))
-    lines = ['Building expressive desktop apps.', 'Making music more personal.',
-             'Exploring the details of UI.', 'Turning ideas into open source.']
-    slogans = ''.join(f'<g class="line" opacity="{int(i==0)}" style="animation-delay:{4*i-16}s">{label(38,181,s,29,ink,400)}</g>'
-                      for i,s in enumerate(lines))
-    panel('intro',220,bg,f'''
-<g class="spin" fill="#ff7026">{petals}</g>
-<circle cx="697" cy="110" r="77" fill="#cf3700"/>
-{label(654,130,'nd',66,'white',800)}
-{label(40,52,"Hi, I’m",28,orange)}
-{label(35,128,"nanodevmc",76,ink,800)}
-{slogans}''')
-    panel('oxDesktop',240,bg,f'''
-{image('delta.png',24,23,88,88)}
-{label(125,82,'oxDesktop',46,ink)}
-{label(36,155,'Telegram client',30,orange)}
-{label(36,201,'Windows  /  Linux',25,ink,400)}
-<rect x="418" y="16" width="366" height="310" rx="22" fill="#ff7635"/>
-{image('chat.png',430,28,342,274)}''')
-    panel('Caolis',240,'#211d31' if dark else '#f0eaff',f'''
-{image('caolis.svg',28,24,84,84)}
-{label(125,82,'Caolis',46,ink)}
-{label(36,155,'Music player',30,purple)}
-{label(36,201,'Windows  /  Android',25,ink,400)}
-<rect x="418" y="16" width="366" height="208" rx="28" fill="#17191a"/>
-{label(448,61,'MY WAVE',22,'#dcff84')}
-{''.join(f'<rect x="{448+i*10}" y="{117-h/2}" width="6" height="{h}" rx="3" fill="{color}"/>' for i,h in enumerate([20,34,52,43,22,18,40,64,78,50,24,30,48,36,22,34,58,66,42,18,30,48,32,14,24,42,54,30,20,16,10]) for color in ['#dcff84' if i<17 else '#aa96e4'])}
-<path fill="#dcff84" d="M449 174v26l22-13Z"/>
-{label(495,195,'Player concept',22,'#ede5ff',400)}''')
-    palette = [('#443431' if dark else '#eed8cd'),'#ffcb9f','#ff995e','#f56621','#c33c00']
-    grid = ''.join(f'<rect x="{36+i//7*28}" y="{120+i%7*20}" width="24" height="16" rx="5" fill="{palette[int(level)]}"/>'
-                   for i,(_,level) in enumerate(days[-182:]))
-    values = [(f"{data['total']:,}",'Contributions'),(sum(stars.values()),'Stars'),
-              (len(stars),'Repos'),(current,'Streak'),(max(runs),'Best')]
-    metrics = ''.join(label(x,56,v,38,ink)+label(x,91,k,23,orange)
-                      for x,(v,k) in zip([36,260,390,525,675],values))
-    colors = ['#ff7839','#cebaff','#69cafa','#73dbbe','#ffb8ce','#b4c6ff','#ffdb85']
-    bar = ''
-    x = 36
-    for (_,count),color in zip(data['languages'],colors):
-        width = 728 * count / total
-        bar += f'<rect x="{x:.2f}" y="276" width="{width:.2f}" height="10" fill="{color}"/>'
-        x += width
-    panel('activity',310,bg,metrics+grid+bar)
+    sky, horizon, sun, ink = (('#1e2449','#fc7551','#ffdc91','#fff3dc') if dark
+                               else ('#ffe6b4','#ffa363','#ff622d','#252340'))
+    starscape = ''.join(f'<circle cx="{i*137%800}" cy="{i*i*17%155}" r="{.6+i%3*.35}" fill="white" opacity=".6"/>'
+                        for i in range(1,55)) if dark else ''
+    waves = ''.join(f'<path d="M-5 {193+i*3} C180 {144+i*6} 290 {286-i*3} 470 {175+i*3} S670 {190-i*6} 810 {126+i*5}" fill="none" stroke="#ffd394" stroke-width="1.3"/>'
+                    for i in range(16))
+    save('intro',245,f'''
+<defs><linearGradient id="sky" x2="0" y2="1">
+<stop stop-color="{sky}"/><stop offset="1" stop-color="{horizon}"/></linearGradient></defs>
+<rect width="800" height="245" fill="url(#sky)"/>
+{starscape}
+<circle cx="640" cy="142" r="105" fill="{sun}"/>
+<path fill="#ff9860" d="M0 171 Q74 139 190 190 T458 169 L800 130V245H0"/>
+<path fill="#ce5042" d="M0 181 Q107 152 255 198 T534 173 Q630 128 800 164 V245H0"/>
+<path fill="#643650" d="M0 193 Q125 161 296 216 T570 183 Q720 109 800 142V245H0"/>
+<path fill="#202344" d="M0 206 Q100 178 280 222 T569 204 Q718 140 800 162V245H0"/>
+{waves}
+<path d="M355 230 Q450 223 600 90" fill="none" stroke="#fff4dd" stroke-width="2" stroke-dasharray="6 7"/>
+{plane(571,43,.94)}
+<text x="35" y="123" font-size="82" fill="{ink}">nanodevmc</text>''')
+    for name, music in [('oxDesktop',False),('Caolis',True)]:
+        bg = ('#243c40' if music else '#402331') if dark else ('#d4eee4' if music else '#ffe1cc')
+        fc = ('#c4f7d9' if music else '#ffcca5') if dark else '#242543'
+        if music:
+            motif = '<circle cx="683" cy="120" r="180" fill="#121d31"/>'
+            motif += ''.join(f'<circle cx="683" cy="120" r="{r}" fill="none" stroke="#426768" stroke-width="2"/>' for r in range(85,180,8))
+            motif += '<circle cx="683" cy="120" r="72" fill="#92e2b9"/><circle cx="683" cy="120" r="13" fill="#121d31"/>'
+        else:
+            motif = '<circle cx="683" cy="120" r="180" fill="#ff662e"/>'+plane(544,48,1.58)
+        save(name,240,f'''<rect width="800" height="240" fill="{bg}"/>
+{motif}
+<text x="38" y="150" font-size="89" fill="{fc}">{name}</text>''')
+    colors = ['#303340' if dark else '#eeeae6','#ffcc99','#ff995e','#f56621','#c33c00']
+    grid = ''.join(f'<rect x="{i//7*15+4}" y="{i%7*15}" width="12" height="12" rx="3" fill="{colors[int(level)]}"/>'
+                   for i,(_,level) in enumerate(days[-364:]))
+    save('activity',105,grid)
 
 
-def picture(name, alt):
-    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="{OUT}/{name}-dark.svg"><img src="{OUT}/{name}-light.svg" width="100%" alt="{alt}"></picture>'
+def picture(name,alt,width=100):
+    return f'<picture><source media="(prefers-color-scheme: dark)" srcset="{OUT}/{name}-dark.svg"><img src="{OUT}/{name}-light.svg" width="{width}%" alt="{alt}"></picture>'
 
 
-def card(name, description):
-    p = data['projects'][name]
+def cover(name,alt):
+    return f'<a href="{BASE}/{name}">{picture(name,alt,49)}</a>'
+
+
+def details(name,p):
     url = f'{BASE}/{name}'
-    info = [f"★ {stars[name]}"]
+    info = [f"**[{name}]({url})**", f"{stars[name]} stars"]
     if p['tag']:
-        info.append(f"[{p['tag']}]({url}/releases/latest)")
-    else:
-        info.append('In development')
+        info.append(f"[{escape(p['tag'])}]({url}/releases/latest)")
     if p['downloads']:
-        info.append(f"{p['downloads']:,} downloads")
+        info.append(f"{p['downloads']:,} stable app package downloads")
     if p['run']:
-        info.append(f"[CI · {p['build']}]({p['run']})")
-    info.append(f"[Updated {p['date']}]({url}/commit/{p['sha']})")
-    return f"""<a href="{url}">{picture(name,name)}</a>
-
-{description}
-
-{' · '.join(info)}"""
+        info.append(f"[CI {p['build']}]({p['run']})")
+    info.append(f"[{p['date']}]({url}/commit/{p['sha']})")
+    return ' · '.join(info)
 
 
-total = sum(n for _, n in data['languages'])
-for theme in ('light', 'dark'):
+for theme in ('light','dark'):
     draw(theme == 'dark')
 
-languages = ' · '.join(f'{lang} {n/total:.1%}' for lang,n in data['languages'][:7])
+total = sum(n for _,n in data['languages'])
+languages = ', '.join(f'{lang} {n/total:.1%}' for lang,n in data['languages'][:7])
+projects = '\n\n'.join(details(k,v) for k,v in data['projects'].items())
 Path('README.md').write_text(f"""<!-- Generated by render.py -->
-{picture('intro','Hi, I’m nanodevmc. I build desktop and mobile apps.')}
+{picture('intro','nanodevmc')}
 
-<p align="center"><a href="https://t.me/radoqi">Telegram</a>　·　<a href="mailto:nanodevmc@gmail.com">Email</a>　·　<a href="#featured-projects">Projects</a></p>
+I’m a developer from Moscow. I build desktop and mobile apps in C++ and Go.
+I’m especially interested in how motion and sound change the feel of an interface.
 
-I'm a developer from Moscow building desktop and mobile apps. I like Material Design, playful motion and small details that make an interface feel natural. Right now I'm working on **oxDesktop** and **Caolis** and exploring Rust.
+{cover('oxDesktop','oxDesktop — Telegram client')} {cover('Caolis','Caolis — Music player')}
 
-## Featured projects
+**[oxDesktop]({BASE}/oxDesktop)** brings custom themes and privacy controls to Telegram on Windows and Linux. [See the interface](assets/nano/chat.png) or [join the community](https://t.me/oxDesktop).
 
-{card('oxDesktop',f'**[oxDesktop]({BASE}/oxDesktop)** · An unofficial Telegram client for Windows and Linux with custom themes, chat controls and privacy tools. Built with C++ and Qt. [Community](https://t.me/oxDesktop) · [Full screenshot](assets/nano/chat.png)')}
+**[Caolis]({BASE}/Caolis)** mixes local music with online discoveries on Windows and Android. Your listening history stays on your device. No account required.
 
-{card('Caolis',f'**[Caolis]({BASE}/Caolis)** · An account-free music player for Windows and Android with a shared Go core. Mix local tracks with online discoveries while keeping listening history on your device.')}
+<details>
+<summary>Tools and other projects</summary>
 
-### Other projects
+**Languages**　C++, Go, Kotlin, TypeScript, Python. Currently learning Rust.
 
-- [dupfind]({BASE}/dupfind) — a Go utility for finding duplicate files.
-- [NanoDecompiler]({BASE}/NanoDecompiler) — a C++20 Java decompiler for Minecraft plugins and mods. *Archived.*
+**Frameworks & UI**　Qt, Material Design 3, Electron, Nattive-Goland
 
-## Technologies
+**Tools**　Git, GitHub Actions, CMake, Android Studio
 
-🟠 **Languages**　C++ · Go · Kotlin · TypeScript · Python · Rust
+[dupfind]({BASE}/dupfind) finds duplicate files. [NanoDecompiler]({BASE}/NanoDecompiler) is my archived Java decompiler for Minecraft plugins and mods.
 
-🟣 **Frameworks & UI**　Qt · Material Design 3 · Electron · Nattive-Goland
+</details>
 
-🔵 **Tools**　Git · GitHub Actions · CMake · Android Studio
+<details>
+<summary>GitHub activity and releases</summary>
 
-🟢 **Platforms**　Windows · Linux · Android
+{picture('activity','Contribution calendar for the last 52 weeks')}
 
-## GitHub activity
+{data['total']:,} contributions in the year through {days[-1][0]}. Current streak {current} days, best {max(runs)} days. {sum(stars.values())} stars across {len(stars)} public repositories.
 
-{picture('activity',f"{data['total']} contributions, {sum(stars.values())} stars, {len(stars)} repositories. Current streak {current} days, best {max(runs)} days.")}
+{projects}
 
-Annual totals for contributions and streaks · Last 26 weeks shown through {days[-1][0]}.
+Code by language, excluding forks — {languages}.
 
-**Code by language** · Public repositories excluding forks
+</details>
 
-{languages}
-
----
-
-<p align="center"><a href="{BASE}?tab=repositories">Explore all repositories ↗</a><br><sub>Made with 🧡 by nanodevmc</sub></p>
+[Telegram](https://t.me/radoqi)　 [Email](mailto:nanodevmc@gmail.com)　 [All repositories]({BASE}?tab=repositories)
 """)

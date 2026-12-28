@@ -11,7 +11,7 @@ I'm a developer from Moscow building desktop and mobile apps. I like Material De
 
 **[oxDesktop](https://github.com/nanodevmc/oxDesktop)** · An unofficial Telegram client for Windows and Linux with custom themes, chat controls and privacy tools. Built with C++ and Qt. [Community](https://t.me/oxDesktop) · [Full screenshot](assets/nano/chat.png)
 
-★ 9 · [v7.5.1](https://github.com/nanodevmc/oxDesktop/releases/latest) · 4,344 downloads · [CI · success](https://github.com/nanodevmc/oxDesktop/actions/runs/52239802355) · [Updated 2026-12-28](https://github.com/nanodevmc/oxDesktop/commit/a01356837b94b3f559e2fe3d053e8042fb69bccb)
+★ 9 · [v7.5.1](https://github.com/nanodevmc/oxDesktop/releases/latest) · 4,344 downloads · [CI · success](https://github.com/nanodevmc/oxDesktop/actions/runs/52242590270) · [Updated 2026-12-28](https://github.com/nanodevmc/oxDesktop/commit/c59ad9472a7ecc0923c3da4f18428418abee0ba1)
 
 <a href="https://github.com/nanodevmc/Caolis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nano/Caolis-dark.svg"><img src="assets/nano/Caolis-light.svg" width="100%" alt="Caolis"></picture></a>
 
@@ -36,7 +36,7 @@ I'm a developer from Moscow building desktop and mobile apps. I like Material De
 
 ## GitHub activity
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/nano/activity-dark.svg"><img src="assets/nano/activity-light.svg" width="100%" alt="1584 contributions, 12 stars, 6 repositories. Current streak 24 days, best 29 days."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/nano/activity-dark.svg"><img src="assets/nano/activity-light.svg" width="100%" alt="1586 contributions, 12 stars, 6 repositories. Current streak 24 days, best 29 days."></picture>
 
 Annual totals for contributions and streaks · Last 26 weeks shown through 2026-12-28.
 

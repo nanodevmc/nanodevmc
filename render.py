@@ -15,8 +15,8 @@ runs = [len(list(group)) if active else 0
 current = runs[-1] or (runs[-2] if days[-2][1] != '0' else 0)
 
 
-def save(name, height, art):
-    (OUT / f'{name}-{theme}.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="800" height="{height}" viewBox="0 0 800 {height}">
+def save(name, height, art, width=800):
+    (OUT / f'{name}-{theme}.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
 <style>
 text{{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}}
 @media(prefers-reduced-motion:no-preference){{
@@ -53,38 +53,37 @@ def plane(x,y,scale):
 
 
 def airshow():
-    # Separate subpaths let the aircraft change course outside the frame.
+    # One outbound and one return pass per track. Change paths off screen.
     routes = [
-        'M535 335 C535 60 744 172 905 -90',
-        'M872 338 C728 74 573 192 578 -95',
-        'M540 -95 C575 227 700 -24 895 158',
-        'M895 35 C612 20 616 170 560 335',
-        'M721 335 C733 191 491 120 670 -95',
-        'M895 205 C731 193 540 174 619 -95',
-        'M571 335 C700 212 553 37 789 -95',
-        'M750 -95 C717 68 533 55 606 335',
-        'M635 335 C513 139 690 27 895 90',
-        'M895 280 C655 274 623 100 554 -95',
+        ('M530 330 Q575 35 904 33 T1690 120', 'M1690 65 Q1480 229 1110 214 T540 330'),
+        ('M585 -100 Q485 215 954 209 T1690 84', 'M1690 185 Q1470 10 1010 30 T606 -100'),
+        ('M530 330 C650 -95 1100 132 1310 29 S1550 180 1700 150', 'M1700 30 C1450 250 1290 192 952 216 S610 197 530 330'),
+        ('M580 -100 C540 195 710 208 1010 216 S1480 34 1700 170', 'M1700 210 Q1490 14 1070 34 T540 -100'),
+        ('M570 330 C550 54 820 22 1070 29 S1430 222 1700 95', 'M1700 130 C1420 240 1100 209 880 205 S620 110 570 330'),
     ]
-    path = ' '.join(routes)
+    assert len(routes) == len(TRACKS)
+    frames = ''.join(
+        f'{100*i/len(routes):g}%{{offset-path:path("{out} {back}")}}'
+        for i,(out,back) in enumerate(routes)
+    )
     trail = ''.join(
-        f'<circle class="wake" r="{5-i*.25}" opacity="{.55-i*.03:.2f}" style="animation-delay:{-1.25+i*.032}s"/>'
-        for i in range(1, 16)
+        f'<circle class="wake" r="{5-i*.25}" opacity="{.55-i*.03:.2f}" style="animation-delay:{-.62+i*.026}s"/>'
+        for i in range(1,16)
     )
     return f'''<style>
-.jet{{transform:translate(650px,120px) rotate(35deg)}}
+.jet{{transform:translate(650px,120px) rotate(55deg)}}
 .wake{{display:none}}
 @media(prefers-reduced-motion:no-preference){{
 @supports (offset-path:path("M0 0 L1 1")){{
-.jet,.wake{{transform:none;offset-path:path("{path}");offset-anchor:0px 0px;
-offset-rotate:auto 90deg;animation:cruise 27s linear -1.25s infinite}}
-.wake{{display:inline;fill:#ffa57c}}
-@keyframes cruise{{to{{offset-distance:100%}}}}
+.jet,.wake{{transform:none;offset-anchor:0px 0px;offset-rotate:auto 90deg;
+animation:route {8*len(routes)}s step-end infinite,cruise 8s linear infinite;animation-delay:-.62s}}
+.wake{{display:inline;fill:#d89565}}
+@keyframes route{{{frames}100%{{offset-path:path("{' '.join(routes[0])}")}}}}
+@keyframes cruise{{from{{offset-distance:0%}}to{{offset-distance:100%}}}}
 }}
 }}</style>
-<circle cx="650" cy="120" r="180" fill="#743d34" opacity=".52"/>
 {trail}
-<g class="jet">{emblem('ox-emblem.png',-92,-92,184)}</g>'''
+<g class="jet">{emblem('ox-emblem.png',-77,-77,154)}</g>'''
 
 
 # Additional titles from the Belarus daily chart, 2026-06-19.
@@ -160,11 +159,17 @@ def draw(dark):
 <path class="trail" d="M355 230 Q450 223 600 90" fill="none" stroke="#fff4dd" stroke-width="2" stroke-dasharray="6 7"/>
 {plane(571,43,.94)}
 <text x="35" y="123" font-size="82" fill="{ink}">nanodevmc</text>''')
-    for name, music in [('oxDesktop',False),('Caolis',True)]:
-        bg = ('#253532' if music else '#33262a') if dark else ('#d8dfce' if music else '#ffe1cc')
-        fc = ('#dce1ce' if music else '#e7c9b8') if dark else '#242543'
-        art = player(fc) if music else airshow() + f'<text x="38" y="150" font-size="89" fill="{fc}">oxDesktop</text>'
-        save(name,240,f'<rect width="800" height="240" fill="{bg}"/>{art}')
+    left, right = ('#33262a','#253532') if dark else ('#ffe1cc','#d8dfce')
+    ox, caolis = ('#e7c9b8','#dce1ce') if dark else ('#242543','#242543')
+    save('projects',240,f'''
+<defs><linearGradient id="backdrop">
+<stop offset=".39" stop-color="{left}"/><stop offset=".56" stop-color="{right}"/>
+</linearGradient></defs>
+<rect width="1600" height="240" fill="url(#backdrop)"/>
+<circle cx="650" cy="120" r="180" fill="#743d34" opacity=".32"/>
+<text x="38" y="150" font-size="89" fill="{ox}">oxDesktop</text>
+<g transform="translate(800 0)">{player(caolis)}</g>
+{airshow()}''',width=1600)
     colors = ['#303340' if dark else '#eeeae6','#ffcc99','#ff995e','#f56621','#c33c00']
     grid = ''.join(f'<rect x="{i//7*15+4}" y="{i%7*15}" width="12" height="12" rx="3" fill="{colors[int(level)]}"/>'
                    for i,(_,level) in enumerate(days[-364:]))
@@ -173,10 +178,6 @@ def draw(dark):
 
 def picture(name,alt,width=100):
     return f'<picture><source media="(prefers-color-scheme: dark)" srcset="{OUT}/{name}-dark.svg"><img src="{OUT}/{name}-light.svg" width="{width}%" alt="{alt}"></picture>'
-
-
-def cover(name,alt):
-    return f'<a href="{BASE}/{name}">{picture(name,alt,49)}</a>'
 
 
 def details(name,p):
@@ -204,7 +205,7 @@ Path('README.md').write_text(f"""<!-- Generated by render.py -->
 I’m a developer from Moscow. I build desktop and mobile apps in C++ and Go.
 I’m especially interested in how motion and sound change the feel of an interface.
 
-{cover('oxDesktop','oxDesktop — Telegram client')} {cover('Caolis','Caolis — Music player')}
+{picture('projects','oxDesktop and Caolis — Delta flies across the turntable')}
 
 **[oxDesktop]({BASE}/oxDesktop)** brings custom themes and privacy controls to Telegram on Windows and Linux. [See the interface](assets/nano/chat.png) or [join the community](https://t.me/oxDesktop).
 

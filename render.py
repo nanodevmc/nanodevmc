@@ -137,6 +137,26 @@ def player(fc):
 <g fill="{fc}"><text class="brand" x="38" y="150" font-size="89">Caolis</text>{''.join(labels)}</g>'''
 
 
+def snowfall():
+    flakes = ''.join(
+        f'<circle cx="{18 + i*137 % 756}" cy="-5" r="{1.6 + i%3*.45:.2f}" '
+        f'style="animation-duration:{12-i%3*2}s;animation-delay:-{(i*7%17+.5)/17*(12-i%3*2):.2f}s"/>'
+        for i in range(17)
+    )
+    return f'''<style>
+@media(prefers-reduced-motion:no-preference){{
+.snow circle{{animation:fall linear infinite}}
+@keyframes fall{{
+  0%{{transform:translate(0,0)}}
+  35%{{transform:translate(12px,89px)}}
+  70%{{transform:translate(4px,178px)}}
+  100%{{transform:translate(17px,255px)}}
+}}
+}}
+</style>
+<g class="snow" fill="white" opacity=".76">{flakes}</g>'''
+
+
 def draw(dark):
     sky, horizon, sun, ink = (('#1e2449','#fc7551','#ffdc91','#fff3dc') if dark
                                else ('#ffe6b4','#ffa363','#ff622d','#252340'))
@@ -157,6 +177,7 @@ def draw(dark):
 <path fill="#202344" d="M0 206 Q100 178 280 222 T569 204 Q718 140 800 162V245H0"/>
 {waves}
 <path class="trail" d="M355 230 Q450 223 600 90" fill="none" stroke="#fff4dd" stroke-width="2" stroke-dasharray="6 7"/>
+{snowfall()}
 {plane(571,43,.94)}
 <text x="35" y="123" font-size="82" fill="{ink}">nanodevmc</text>''')
     left, right = ('#33262a','#253532') if dark else ('#ffe1cc','#d8dfce')
@@ -215,7 +236,7 @@ I’m especially interested in how motion and sound change the feel of an interf
 <details>
 <summary>Tools and other projects</summary>
 
-**Languages**　C++, Go, Kotlin, TypeScript, Python. Currently learning Rust.
+**Languages**　C++, Go, Kotlin, TypeScript, Python. Currently learning Go.
 
 **Frameworks & UI**　Qt, Material Design 3, Electron, Nattive-Goland
 

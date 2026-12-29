@@ -13,7 +13,7 @@ I’m especially interested in how motion and sound change the feel of an interf
 <details>
 <summary>Tools and other projects</summary>
 
-**Languages**　C++, Go, Kotlin, TypeScript, Python. Currently learning Rust.
+**Languages**　C++, Go, Kotlin, TypeScript, Python. Currently learning Go.
 
 **Frameworks & UI**　Qt, Material Design 3, Electron, Nattive-Goland
 

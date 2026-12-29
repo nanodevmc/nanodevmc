@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="800 0 800 240">
+<style>
+text{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}
+@media(prefers-reduced-motion:no-preference){
+.flight{transform-box:fill-box;transform-origin:center;animation:fly 6s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(-16px,16px) rotate(2deg)}50%{transform:translate(17px,-14px) rotate(-3deg)}}
+.wave{animation:swell 8s ease-in-out infinite}
+@keyframes swell{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+.trail{animation:drift 2s linear infinite}
+@keyframes drift{to{stroke-dashoffset:-26}}
+.record{transform-origin:0px 0px;animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+}
+</style>
+
+<rect width="800" height="240" fill="#33262a"/>
+<rect x="800" width="800" height="240" fill="#253532"/>
+<circle cx="650" cy="120" r="104" fill="#743d34" opacity=".32"/>
+<path d="M800 24V216" stroke="#e7c9b8" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+<text x="38" y="150" font-size="89" fill="#e7c9b8">oxDesktop</text>
+<g transform="translate(800 0)"><defs>
+<linearGradient id="glint" x1="0" y1="0" x2="1" y2=".3">
+<stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#d8efe8" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="steel"><stop stop-color="#68716d"/><stop offset=".45" stop-color="#f8e9ca"/><stop offset="1" stop-color="#847b69"/></linearGradient>
+<radialGradient id="disc"><stop stop-color="#293538"/><stop offset="1" stop-color="#090e12"/></radialGradient>
+</defs>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.brand{animation:caption 8s infinite}
+@keyframes caption{0%,35%,100%{opacity:1}42%,93%{opacity:0}}
+.track{animation:album 40s infinite}
+@keyframes album{0%,8%,19%,100%{opacity:0}9%,18%{opacity:1}}
+.needle{animation:cue 8s ease-in-out infinite;transform-origin:790px 0}
+@keyframes cue{0%,100%{transform:rotate(-9deg)}20%,85%{transform:rotate(5deg)}}
+}</style>
+<g transform="translate(633 120)">
+<circle r="193" fill="url(#disc)" stroke="#090e12" stroke-width="6"/>
+<circle r="72" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="75" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="78" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="81" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="84" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="87" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="90" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="93" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="96" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="99" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="102" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="105" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="108" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="111" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="114" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="117" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="120" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="123" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="126" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="129" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="132" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="135" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="138" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="141" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="144" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="147" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="150" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="153" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="156" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="159" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="162" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="165" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="168" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="171" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="174" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="177" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="180" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="183" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="186" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/>
+<g class="record">
+<path fill="url(#glint)" d="M-94 -160 A186 186 0 0 1 61 -176 L0 0Z M94 160 A186 186 0 0 1 -61 176 L0 0Z"/>
+<circle r="68" fill="#839778"/><circle r="61" fill="#15180f"/>
+<circle cy="-53" r="4" fill="#ddd7b8"/>
+</g></g>
+<image opacity=".96" x="585" y="72" width="96" height="96" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5DYW9saXMgc291bmQgbWFyazwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbWUiIHgxPSIxMiIgeTE9IjE2IiB4Mj0iODAiIHkyPSI4MyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRDdGRjc5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkxRDYwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjkwIiBoZWlnaHQ9IjkwIiByeD0iMjgiIGZpbGw9IiMxNTE4MEYiLz4KICA8cGF0aCBkPSJNNjkuOCAyOS44QTI4IDI4IDAgMSAwIDY5LjggNjYuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2xpbWUpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNy41Ii8+CiAgPHBhdGggZD0iTTQwIDM2djI0TTUyIDI3djQyTTY0IDM2djI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNFN0ZGQUQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPC9zdmc+Cg=="/>
+<g class="needle">
+<path d="M790 -18 L771 87 Q770 96 761 106 L735 134" stroke="#090e12" stroke-width="18" fill="none"/>
+<path d="M790 -18 L771 87 Q770 96 761 106 L735 134" stroke="url(#steel)" stroke-width="10" fill="none"/>
+<g transform="translate(734 134) rotate(43)"><rect x="-12" y="-17" width="24" height="46" rx="4" fill="#565650"/><rect x="-10" y="14" width="20" height="15" fill="#d2af78"/></g>
+</g>
+<g fill="#dce1ce"><text class="brand" x="38" y="150" font-size="89">Caolis</text><g class="track" opacity="0" style="animation-delay:-40s">
+<text x="38" y="114" font-size="72">ДИНАСТИЯ</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0">VILLIAN, madk1d</text>
+</g><g class="track" opacity="0" style="animation-delay:-32s">
+<text x="38" y="144" font-size="72">17 ножевых</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0"></text>
+</g><g class="track" opacity="0" style="animation-delay:-24s">
+<text x="38" y="114" font-size="72">8 миля</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0">madk1d, VILLIAN</text>
+</g><g class="track" opacity="0" style="animation-delay:-16s">
+<text x="38" y="114" font-size="72">Jealous</text>
+<text x="40" y="170" style="font-size:36px;font-weight:400;letter-spacing:0">9mice feat. madk1d +2</text>
+</g><g class="track" opacity="0" style="animation-delay:-8s">
+<text x="38" y="114" font-size="72">Шадэ</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0">By Индия, Xcho, МОТ</text>
+</g></g></g>
+<style>
+.jet{transform:translate(650px,120px) rotate(55deg)}
+.wake{display:none}
+@media(prefers-reduced-motion:no-preference){
+@supports (offset-path:path("M0 0 L1 1")){
+.jet,.wake{transform:none;offset-anchor:0px 0px;offset-rotate:auto 90deg;
+animation:route 40s step-end infinite,cruise 8s linear infinite;animation-delay:-.62s}
+.wake{display:inline;fill:#d89565}
+@keyframes route{0%{offset-path:path("M530 330 Q575 35 904 33 T1690 120 M1690 65 Q1480 229 1110 214 T540 330")}20%{offset-path:path("M585 -100 Q485 215 954 209 T1690 84 M1690 185 Q1470 10 1010 30 T606 -100")}40%{offset-path:path("M530 330 C650 -95 1100 132 1310 29 S1550 180 1700 150 M1700 30 C1450 250 1290 192 952 216 S610 197 530 330")}60%{offset-path:path("M580 -100 C540 195 710 208 1010 216 S1480 34 1700 170 M1700 210 Q1490 14 1070 34 T540 -100")}80%{offset-path:path("M570 330 C550 54 820 22 1070 29 S1430 222 1700 95 M1700 130 C1420 240 1100 209 880 205 S620 110 570 330")}100%{offset-path:path("M530 330 Q575 35 904 33 T1690 120 M1690 65 Q1480 229 1110 214 T540 330")}}
+@keyframes cruise{from{offset-distance:0%}to{offset-distance:100%}}
+}
+}</style>
+<circle class="wake" r="4.75" opacity="0.52" style="animation-delay:-0.594s"/><circle class="wake" r="4.5" opacity="0.49" style="animation-delay:-0.568s"/><circle class="wake" r="4.25" opacity="0.46" style="animation-delay:-0.542s"/><circle class="wake" r="4.0" opacity="0.43" style="animation-delay:-0.516s"/><circle class="wake" r="3.75" opacity="0.40" style="animation-delay:-0.49s"/><circle class="wake" r="3.5" opacity="0.37" style="animation-delay:-0.46399999999999997s"/><circle class="wake" r="3.25" opacity="0.34" style="animation-delay:-0.438s"/><circle class="wake" r="3.0" opacity="0.31" style="animation-delay:-0.41200000000000003s"/><circle class="wake" r="2.75" opacity="0.28" style="animation-delay:-0.386s"/><circle class="wake" r="2.5" opacity="0.25" style="animation-delay:-0.36s"/><circle class="wake" r="2.25" opacity="0.22" style="animation-delay:-0.334s"/><circle class="wake" r="2.0" opacity="0.19" style="animation-delay:-0.308s"/><circle class="wake" r="1.75" opacity="0.16" style="animation-delay:-0.28200000000000003s"/><circle class="wake" r="1.5" opacity="0.13" style="animation-delay:-0.256s"/><circle class="wake" r="1.25" opacity="0.10" style="animation-delay:-0.23000000000000004s"/>
+<g class="jet"><image opacity=".96" x="-77" y="-77" width="154" height="154" href="data:image/png;base64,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"/></g>
+</svg>

@@ -4,7 +4,7 @@
 I’m a developer from Moscow. I build desktop and mobile apps in C++ and Go.
 I’m especially interested in how motion and sound change the feel of an interface.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/nano/projects-dark.svg"><img src="assets/nano/projects-light.svg" width="100%" alt="oxDesktop and Caolis — Delta flies across the turntable"></picture>
+<a href="https://github.com/nanodevmc/oxDesktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nano/projects-left-dark.svg"><img src="assets/nano/projects-left-light.svg" width="50%" alt="oxDesktop"></picture></a><a href="https://github.com/nanodevmc/Caolis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nano/projects-right-dark.svg"><img src="assets/nano/projects-right-light.svg" width="50%" alt="Caolis"></picture></a>
 
 **[oxDesktop](https://github.com/nanodevmc/oxDesktop)** brings custom themes and privacy controls to Telegram on Windows and Linux. [See the interface](assets/nano/chat.png) or [join the community](https://t.me/oxDesktop).
 

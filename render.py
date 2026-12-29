@@ -43,35 +43,48 @@ def emblem(file, x, y, size):
     return f'<image opacity=".96" x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/{mime};base64,{src}"/>'
 
 
+def plane(x,y,scale):
+    return f'''<g transform="translate({x} {y}) scale({scale})">
+<g class="flight">
+<path stroke="#e36636" stroke-width="1" fill="#fffbeb" d="M0 39 150 0 89 92 64 58Z"/>
+<path fill="#ffb772" d="M64 58 150 0 48 53 45 80Z"/>
+<path fill="#b44936" d="M45 80 64 58 71 68Z"/>
+</g></g>'''
+
+
 def airshow():
-    # Coordinates are relative to the centre of the flight area.
+    # Separate subpaths let the aircraft change course outside the frame.
     routes = [
-        ((-95,270), (0,0), (245,-80)),
-        ((230,110), (24,-23), (-40,-270)),
-        ((80,270), (-28,16), (210,-170)),
-        ((-64,-270), (35,19), (248,66)),
-        ((250,-96), (-19,-28), (43,270)),
-        ((20,240), (51,3), (-50,-270)),
-        ((180,-270), (6,28), (232,180)),
-        ((-102,270), (-31,-6), (97,-270)),
-        ((232,0), (10,-30), (-90,270)),
-        ((-20,-235), (-22,22), (245,-18)),
+        'M535 335 C535 60 744 172 905 -90',
+        'M872 338 C728 74 573 192 578 -95',
+        'M540 -95 C575 227 700 -24 895 158',
+        'M895 35 C612 20 616 170 560 335',
+        'M721 335 C733 191 491 120 670 -95',
+        'M895 205 C731 193 540 174 619 -95',
+        'M571 335 C700 212 553 37 789 -95',
+        'M750 -95 C717 68 533 55 606 335',
+        'M635 335 C513 139 690 27 895 90',
+        'M895 280 C655 274 623 100 554 -95',
     ]
-    frames = []
-    for i, (start, centre, end) in enumerate(routes):
-        tilt = 1 if i % 2 else -1
-        for offset, (x,y), angle in [(0,start,32*tilt),(4,centre,0),(6,centre,0),(9,end,-28*tilt)]:
-            # Jump to the next start only while the emblem is off screen.
-            jump = 'animation-timing-function:step-end;' if offset == 9 else ''
-            frames.append(f'{10*i+offset}%{{{jump}transform:translate({x}px,{y}px) rotate({angle}deg)}}')
-    frames.append('100%' + frames[0][1:])
+    path = ' '.join(routes)
+    trail = ''.join(
+        f'<circle class="wake" r="{5-i*.25}" opacity="{.55-i*.03:.2f}" style="animation-delay:{-1.25+i*.032}s"/>'
+        for i in range(1, 16)
+    )
     return f'''<style>
+.jet{{transform:translate(650px,120px) rotate(35deg)}}
+.wake{{display:none}}
 @media(prefers-reduced-motion:no-preference){{
-.jet{{animation:routes 36s ease-in-out -1.8s infinite}}
-@keyframes routes{{{''.join(frames)}}}
+@supports (offset-path:path("M0 0 L1 1")){{
+.jet,.wake{{transform:none;offset-path:path("{path}");offset-anchor:0px 0px;
+offset-rotate:auto 90deg;animation:cruise 27s linear -1.25s infinite}}
+.wake{{display:inline;fill:#ffa57c}}
+@keyframes cruise{{to{{offset-distance:100%}}}}
+}}
 }}</style>
 <circle cx="650" cy="120" r="180" fill="#743d34" opacity=".52"/>
-<g transform="translate(650 120)"><g class="jet">{emblem('ox-emblem.png',-113,-113,226)}</g></g>'''
+{trail}
+<g class="jet">{emblem('ox-emblem.png',-92,-92,184)}</g>'''
 
 
 # Additional titles from the Belarus daily chart, 2026-06-19.
@@ -133,6 +146,7 @@ def draw(dark):
     waves = ''.join(f'<path class="wave" style="animation-delay:-{i/5}s" d="M-5 {193+i*3} C180 {144+i*6} 290 {286-i*3} 470 {175+i*3} S670 {190-i*6} 810 {126+i*5}" fill="none" stroke="#ffd394" stroke-width="1.3"/>'
                     for i in range(16))
     save('intro',245,f'''
+<style>@keyframes fly{{0%,100%{{transform:translate(-3px,4px) rotate(2deg)}}50%{{transform:translate(4px,-6px) rotate(-3deg)}}}}</style>
 <defs><linearGradient id="sky" x2="0" y2="1">
 <stop stop-color="{sky}"/><stop offset="1" stop-color="{horizon}"/></linearGradient></defs>
 <rect width="800" height="245" fill="url(#sky)"/>
@@ -144,7 +158,7 @@ def draw(dark):
 <path fill="#202344" d="M0 206 Q100 178 280 222 T569 204 Q718 140 800 162V245H0"/>
 {waves}
 <path class="trail" d="M355 230 Q450 223 600 90" fill="none" stroke="#fff4dd" stroke-width="2" stroke-dasharray="6 7"/>
-<g class="flight">{emblem('ox-emblem.png',547,-4,184)}</g>
+{plane(571,43,.94)}
 <text x="35" y="123" font-size="82" fill="{ink}">nanodevmc</text>''')
     for name, music in [('oxDesktop',False),('Caolis',True)]:
         bg = ('#253532' if music else '#33262a') if dark else ('#d8dfce' if music else '#ffe1cc')

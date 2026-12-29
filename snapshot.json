@@ -10,11 +10,11 @@
   "languages": [
     [
       "C++",
-      48450891
+      48450925
     ],
     [
       "Python",
-      3711490
+      3867955
     ],
     [
       "TypeScript",
@@ -22,7 +22,7 @@
     ],
     [
       "Go",
-      1012050
+      1014202
     ],
     [
       "Kotlin",
@@ -1576,26 +1576,26 @@
     ],
     [
       "2026-12-29",
-      "1"
+      "2"
     ]
   ],
-  "total": 1601,
+  "total": 1640,
   "projects": {
     "oxDesktop": {
       "tag": "v7.5.1",
-      "downloads": 661,
+      "downloads": 663,
       "build": "success",
-      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52427031006",
-      "date": "2026-12-28",
-      "sha": "40eeef1cc3ad4021081a36f3d7a418e6d88db599"
+      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52500855129",
+      "date": "2026-12-29",
+      "sha": "8d95a4c6fdfd237b1e2ff408067f1096f78f2587"
     },
     "Caolis": {
       "tag": null,
       "downloads": 0,
       "build": "success",
-      "run": "https://github.com/nanodevmc/Caolis/actions/runs/52257183132",
-      "date": "2026-12-28",
-      "sha": "44f8caf9d5899e05102136ddb90fc12341352d95"
+      "run": "https://github.com/nanodevmc/Caolis/actions/runs/52491237890",
+      "date": "2026-12-29",
+      "sha": "bbb9c886a315b9d8acc7797f66e6e78853c68156"
     }
   }
 }

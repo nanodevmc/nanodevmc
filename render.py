@@ -162,11 +162,10 @@ def draw(dark):
     left, right = ('#33262a','#253532') if dark else ('#ffe1cc','#d8dfce')
     ox, caolis = ('#e7c9b8','#dce1ce') if dark else ('#242543','#242543')
     save('projects',240,f'''
-<defs><linearGradient id="backdrop">
-<stop offset=".39" stop-color="{left}"/><stop offset=".56" stop-color="{right}"/>
-</linearGradient></defs>
-<rect width="1600" height="240" fill="url(#backdrop)"/>
-<circle cx="650" cy="120" r="180" fill="#743d34" opacity=".32"/>
+<rect width="800" height="240" fill="{left}"/>
+<rect x="800" width="800" height="240" fill="{right}"/>
+<circle cx="650" cy="120" r="104" fill="#743d34" opacity=".32"/>
+<path d="M800 24V216" stroke="{ox}" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
 <text x="38" y="150" font-size="89" fill="{ox}">oxDesktop</text>
 <g transform="translate(800 0)">{player(caolis)}</g>
 {airshow()}''',width=1600)

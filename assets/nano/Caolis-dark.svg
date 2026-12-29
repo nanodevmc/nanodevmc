@@ -3,19 +3,59 @@
 text{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}
 @media(prefers-reduced-motion:no-preference){
 .flight{transform-box:fill-box;transform-origin:center;animation:fly 6s ease-in-out infinite}
-@keyframes fly{0%,100%{transform:translate(-3px,4px) rotate(2deg)}50%{transform:translate(4px,-6px) rotate(-3deg)}}
+@keyframes fly{0%,100%{transform:translate(-16px,16px) rotate(2deg)}50%{transform:translate(17px,-14px) rotate(-3deg)}}
 .wave{animation:swell 8s ease-in-out infinite}
 @keyframes swell{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
 .trail{animation:drift 2s linear infinite}
 @keyframes drift{to{stroke-dashoffset:-26}}
-.record{transform-origin:683px 120px;animation:spin 8s linear infinite}
+.record{transform-origin:0px 0px;animation:spin 4s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 }
 </style>
-<rect width="800" height="240" fill="#243c40"/>
-<circle cx="683" cy="120" r="180" fill="#121d31"/><circle cx="683" cy="120" r="85" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="93" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="101" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="109" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="117" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="125" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="133" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="141" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="149" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="157" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="165" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="173" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="72" fill="#92e2b9"/><circle cx="683" cy="120" r="13" fill="#121d31"/><g class="record">
-<circle cx="683" cy="120" r="141" fill="none" stroke="#bceadf" stroke-opacity=".22" stroke-width="54" stroke-dasharray="48 395"/>
-<circle cx="683" cy="75" r="9" fill="#243c40"/>
+<rect width="800" height="240" fill="#253532"/><defs>
+<linearGradient id="glint" x1="0" y1="0" x2="1" y2=".3">
+<stop stop-color="#fff" stop-opacity="0"/><stop offset=".48" stop-color="#d8efe8" stop-opacity=".26"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="steel"><stop stop-color="#68716d"/><stop offset=".45" stop-color="#f8e9ca"/><stop offset="1" stop-color="#847b69"/></linearGradient>
+<radialGradient id="disc"><stop stop-color="#293538"/><stop offset="1" stop-color="#090e12"/></radialGradient>
+</defs>
+<style>
+@media(prefers-reduced-motion:no-preference){
+.brand{animation:caption 8s infinite}
+@keyframes caption{0%,35%,100%{opacity:1}42%,93%{opacity:0}}
+.track{animation:album 40s infinite}
+@keyframes album{0%,8%,19%,100%{opacity:0}9%,18%{opacity:1}}
+.needle{animation:cue 8s ease-in-out infinite;transform-origin:790px 0}
+@keyframes cue{0%,100%{transform:rotate(-9deg)}20%,85%{transform:rotate(5deg)}}
+}</style>
+<g transform="translate(633 120)">
+<circle r="193" fill="url(#disc)" stroke="#090e12" stroke-width="6"/>
+<circle r="72" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="75" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="78" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="81" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="84" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="87" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="90" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="93" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="96" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="99" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="102" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="105" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="108" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="111" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="114" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="117" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="120" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="123" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="126" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="129" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="132" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="135" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="138" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="141" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="144" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="147" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="150" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="153" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="156" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="159" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="162" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="165" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="168" fill="none" stroke="#9faeae" stroke-opacity="0.38" stroke-width="1"/><circle r="171" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="174" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="177" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="180" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="183" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/><circle r="186" fill="none" stroke="#9faeae" stroke-opacity="0.19" stroke-width="1"/>
+<g class="record">
+<path fill="url(#glint)" d="M-94 -160 A186 186 0 0 1 61 -176 L0 0Z M94 160 A186 186 0 0 1 -61 176 L0 0Z"/>
+<circle r="68" fill="#839778"/><circle r="61" fill="#15180f"/>
+<circle cy="-53" r="4" fill="#ddd7b8"/>
+</g></g>
+<image opacity=".96" x="585" y="72" width="96" height="96" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InRpdGxlIj4KICA8dGl0bGUgaWQ9InRpdGxlIj5DYW9saXMgc291bmQgbWFyazwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbWUiIHgxPSIxMiIgeTE9IjE2IiB4Mj0iODAiIHkyPSI4MyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjRDdGRjc5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzkxRDYwMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjkwIiBoZWlnaHQ9IjkwIiByeD0iMjgiIGZpbGw9IiMxNTE4MEYiLz4KICA8cGF0aCBkPSJNNjkuOCAyOS44QTI4IDI4IDAgMSAwIDY5LjggNjYuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2xpbWUpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS13aWR0aD0iNy41Ii8+CiAgPHBhdGggZD0iTTQwIDM2djI0TTUyIDI3djQyTTY0IDM2djI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNFN0ZGQUQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPC9zdmc+Cg=="/>
+<g class="needle">
+<path d="M790 -18 L771 87 Q770 96 761 106 L735 134" stroke="#090e12" stroke-width="18" fill="none"/>
+<path d="M790 -18 L771 87 Q770 96 761 106 L735 134" stroke="url(#steel)" stroke-width="10" fill="none"/>
+<g transform="translate(734 134) rotate(43)"><rect x="-12" y="-17" width="24" height="46" rx="4" fill="#565650"/><rect x="-10" y="14" width="20" height="15" fill="#d2af78"/></g>
 </g>
-<text x="38" y="150" font-size="89" fill="#c4f7d9">Caolis</text>
+<g fill="#dce1ce"><text class="brand" x="38" y="150" font-size="89">Caolis</text><g class="track" opacity="0" style="animation-delay:-40s">
+<text x="38" y="114" font-size="72">ДИНАСТИЯ</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0">VILLIAN, madk1d</text>
+</g><g class="track" opacity="0" style="animation-delay:-32s">
+<text x="38" y="144" font-size="72">17 ножевых</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0"></text>
+</g><g class="track" opacity="0" style="animation-delay:-24s">
+<text x="38" y="114" font-size="72">8 миля</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0">madk1d, VILLIAN</text>
+</g><g class="track" opacity="0" style="animation-delay:-16s">
+<text x="38" y="114" font-size="72">Jealous</text>
+<text x="40" y="170" style="font-size:36px;font-weight:400;letter-spacing:0">9mice feat. madk1d +2</text>
+</g><g class="track" opacity="0" style="animation-delay:-8s">
+<text x="38" y="114" font-size="72">Шадэ</text>
+<text x="40" y="170" style="font-size:40px;font-weight:400;letter-spacing:0">By Индия, Xcho, МОТ</text>
+</g></g>
 </svg>

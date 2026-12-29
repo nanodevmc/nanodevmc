@@ -1584,7 +1584,7 @@
     "oxDesktop": {
       "tag": "v7.5.1",
       "downloads": 668,
-      "build": "in_progress",
+      "build": "success",
       "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52587597933",
       "date": "2026-12-29",
       "sha": "d9048952307a09686fe3e20fbd989d42d30c1c9b"

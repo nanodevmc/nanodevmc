@@ -2,11 +2,20 @@
 <style>
 text{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}
 @media(prefers-reduced-motion:no-preference){
-.flight{transform-box:fill-box;transform-origin:center;animation:fly 2s ease-out}
-@keyframes fly{from{transform:translate(-24px,10px)}}
+.flight{transform-box:fill-box;transform-origin:center;animation:fly 6s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(-3px,4px) rotate(2deg)}50%{transform:translate(4px,-6px) rotate(-3deg)}}
+.wave{animation:swell 8s ease-in-out infinite}
+@keyframes swell{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+.trail{animation:drift 2s linear infinite}
+@keyframes drift{to{stroke-dashoffset:-26}}
+.record{transform-origin:683px 120px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 }
 </style>
 <rect width="800" height="240" fill="#d4eee4"/>
-<circle cx="683" cy="120" r="180" fill="#121d31"/><circle cx="683" cy="120" r="85" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="93" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="101" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="109" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="117" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="125" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="133" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="141" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="149" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="157" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="165" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="173" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="72" fill="#92e2b9"/><circle cx="683" cy="120" r="13" fill="#121d31"/>
+<circle cx="683" cy="120" r="180" fill="#121d31"/><circle cx="683" cy="120" r="85" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="93" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="101" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="109" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="117" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="125" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="133" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="141" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="149" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="157" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="165" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="173" fill="none" stroke="#426768" stroke-width="2"/><circle cx="683" cy="120" r="72" fill="#92e2b9"/><circle cx="683" cy="120" r="13" fill="#121d31"/><g class="record">
+<circle cx="683" cy="120" r="141" fill="none" stroke="#bceadf" stroke-opacity=".22" stroke-width="54" stroke-dasharray="48 395"/>
+<circle cx="683" cy="75" r="9" fill="#243c40"/>
+</g>
 <text x="38" y="150" font-size="89" fill="#242543">Caolis</text>
 </svg>

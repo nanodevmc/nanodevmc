@@ -2,8 +2,14 @@
 <style>
 text{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}
 @media(prefers-reduced-motion:no-preference){
-.flight{transform-box:fill-box;transform-origin:center;animation:fly 2s ease-out}
-@keyframes fly{from{transform:translate(-24px,10px)}}
+.flight{transform-box:fill-box;transform-origin:center;animation:fly 6s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translate(-3px,4px) rotate(2deg)}50%{transform:translate(4px,-6px) rotate(-3deg)}}
+.wave{animation:swell 8s ease-in-out infinite}
+@keyframes swell{0%,100%{transform:translateY(4px)}50%{transform:translateY(-5px)}}
+.trail{animation:drift 2s linear infinite}
+@keyframes drift{to{stroke-dashoffset:-26}}
+.record{transform-origin:683px 120px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 }
 </style>
 <rect width="800" height="240" fill="#ffe1cc"/>

@@ -19,8 +19,14 @@ def save(name, height, art):
 <style>
 text{{font-family:Arial,sans-serif;font-weight:bold;letter-spacing:-.05em}}
 @media(prefers-reduced-motion:no-preference){{
-.flight{{transform-box:fill-box;transform-origin:center;animation:fly 2s ease-out}}
-@keyframes fly{{from{{transform:translate(-24px,10px)}}}}
+.flight{{transform-box:fill-box;transform-origin:center;animation:fly 6s ease-in-out infinite}}
+@keyframes fly{{0%,100%{{transform:translate(-3px,4px) rotate(2deg)}}50%{{transform:translate(4px,-6px) rotate(-3deg)}}}}
+.wave{{animation:swell 8s ease-in-out infinite}}
+@keyframes swell{{0%,100%{{transform:translateY(4px)}}50%{{transform:translateY(-5px)}}}}
+.trail{{animation:drift 2s linear infinite}}
+@keyframes drift{{to{{stroke-dashoffset:-26}}}}
+.record{{transform-origin:683px 120px;animation:spin 8s linear infinite}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}
 }}
 </style>
 {art}
@@ -41,7 +47,7 @@ def draw(dark):
                                else ('#ffe6b4','#ffa363','#ff622d','#252340'))
     starscape = ''.join(f'<circle cx="{i*137%800}" cy="{i*i*17%155}" r="{.6+i%3*.35}" fill="white" opacity=".6"/>'
                         for i in range(1,55)) if dark else ''
-    waves = ''.join(f'<path d="M-5 {193+i*3} C180 {144+i*6} 290 {286-i*3} 470 {175+i*3} S670 {190-i*6} 810 {126+i*5}" fill="none" stroke="#ffd394" stroke-width="1.3"/>'
+    waves = ''.join(f'<path class="wave" style="animation-delay:-{i/5}s" d="M-5 {193+i*3} C180 {144+i*6} 290 {286-i*3} 470 {175+i*3} S670 {190-i*6} 810 {126+i*5}" fill="none" stroke="#ffd394" stroke-width="1.3"/>'
                     for i in range(16))
     save('intro',245,f'''
 <defs><linearGradient id="sky" x2="0" y2="1">
@@ -54,7 +60,7 @@ def draw(dark):
 <path fill="#643650" d="M0 193 Q125 161 296 216 T570 183 Q720 109 800 142V245H0"/>
 <path fill="#202344" d="M0 206 Q100 178 280 222 T569 204 Q718 140 800 162V245H0"/>
 {waves}
-<path d="M355 230 Q450 223 600 90" fill="none" stroke="#fff4dd" stroke-width="2" stroke-dasharray="6 7"/>
+<path class="trail" d="M355 230 Q450 223 600 90" fill="none" stroke="#fff4dd" stroke-width="2" stroke-dasharray="6 7"/>
 {plane(571,43,.94)}
 <text x="35" y="123" font-size="82" fill="{ink}">nanodevmc</text>''')
     for name, music in [('oxDesktop',False),('Caolis',True)]:
@@ -64,6 +70,10 @@ def draw(dark):
             motif = '<circle cx="683" cy="120" r="180" fill="#121d31"/>'
             motif += ''.join(f'<circle cx="683" cy="120" r="{r}" fill="none" stroke="#426768" stroke-width="2"/>' for r in range(85,180,8))
             motif += '<circle cx="683" cy="120" r="72" fill="#92e2b9"/><circle cx="683" cy="120" r="13" fill="#121d31"/>'
+            motif += '''<g class="record">
+<circle cx="683" cy="120" r="141" fill="none" stroke="#bceadf" stroke-opacity=".22" stroke-width="54" stroke-dasharray="48 395"/>
+<circle cx="683" cy="75" r="9" fill="#243c40"/>
+</g>'''
         else:
             motif = '<circle cx="683" cy="120" r="180" fill="#ff662e"/>'+plane(544,48,1.58)
         save(name,240,f'''<rect width="800" height="240" fill="{bg}"/>

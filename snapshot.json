@@ -3,18 +3,18 @@
     "Caolis": 1,
     "dupfind": 1,
     "lib_ui": 0,
-    "NanoDecompiler": 1,
+    "NanoDecompiler": 0,
     "nanodevmc": 0,
     "oxDesktop": 9
   },
   "languages": [
     [
       "C++",
-      48478173
+      48478231
     ],
     [
       "Python",
-      3878495
+      3892778
     ],
     [
       "Go",
@@ -1576,18 +1576,22 @@
     ],
     [
       "2026-12-29",
-      "3"
+      "4"
+    ],
+    [
+      "2026-12-30",
+      "0"
     ]
   ],
-  "total": 1686,
+  "total": 1692,
   "projects": {
     "oxDesktop": {
       "tag": "v7.5.1",
-      "downloads": 668,
+      "downloads": 671,
       "build": "success",
-      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52587597933",
+      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52635791997",
       "date": "2026-12-29",
-      "sha": "d9048952307a09686fe3e20fbd989d42d30c1c9b"
+      "sha": "fb46be4bf9930a7a7881f1bcafbfdb488218e40d"
     },
     "Caolis": {
       "tag": null,

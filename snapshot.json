@@ -5,16 +5,16 @@
     "lib_ui": 0,
     "NanoDecompiler": 0,
     "nanodevmc": 0,
-    "oxDesktop": 9
+    "oxDesktop": 10
   },
   "languages": [
     [
       "C++",
-      48478231
+      49422090
     ],
     [
       "Python",
-      3892778
+      4061433
     ],
     [
       "Go",
@@ -30,11 +30,11 @@
     ],
     [
       "Objective-C++",
-      372915
+      381149
     ],
     [
       "CMake",
-      353709
+      354100
     ],
     [
       "Shell",
@@ -62,7 +62,7 @@
     ],
     [
       "Dockerfile",
-      38849
+      38157
     ],
     [
       "C#",
@@ -74,7 +74,7 @@
     ],
     [
       "Objective-C",
-      21812
+      23500
     ],
     [
       "NSIS",
@@ -82,7 +82,7 @@
     ],
     [
       "C",
-      16546
+      16544
     ],
     [
       "Inno Setup",
@@ -1580,18 +1580,18 @@
     ],
     [
       "2026-12-30",
-      "0"
+      "2"
     ]
   ],
-  "total": 1692,
+  "total": 1750,
   "projects": {
     "oxDesktop": {
       "tag": "v7.5.1",
-      "downloads": 671,
+      "downloads": 679,
       "build": "success",
-      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52689762552",
-      "date": "2026-12-29",
-      "sha": "fb46be4bf9930a7a7881f1bcafbfdb488218e40d"
+      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52782794662",
+      "date": "2026-12-30",
+      "sha": "1d08b7bcfbde8b57292ac44b8df6a01ec30512ce"
     },
     "Caolis": {
       "tag": null,

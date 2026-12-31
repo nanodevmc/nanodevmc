@@ -10,7 +10,7 @@
   "languages": [
     [
       "C++",
-      49425213
+      49425269
     ],
     [
       "Python",
@@ -1584,18 +1584,18 @@
     ],
     [
       "2026-12-31",
-      "0"
+      "1"
     ]
   ],
-  "total": 2676,
+  "total": 2678,
   "projects": {
     "oxDesktop": {
       "tag": "v7.5.1",
-      "downloads": 680,
+      "downloads": 682,
       "build": "success",
-      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52885702852",
-      "date": "2026-12-30",
-      "sha": "e526aea37d8073c480e537119583daea304a27d3"
+      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/52932897650",
+      "date": "2026-12-31",
+      "sha": "e4b962a6b8c7674118385cf7e75a1ff9720e0894"
     },
     "Caolis": {
       "tag": null,

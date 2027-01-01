@@ -28,13 +28,13 @@ I’m especially interested in how motion and sound change the feel of an interf
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/nano/activity-dark.svg"><img src="assets/nano/activity-light.svg" width="100%" alt="Contribution calendar for the last 52 weeks"></picture>
 
-2,727 contributions in the year through 2027-01-01. Current streak 28 days, best 32 days. 12 stars across 6 public repositories.
+3,129 contributions in the year through 2027-01-01. Current streak 28 days, best 32 days. 12 stars across 6 public repositories.
 
-**[oxDesktop](https://github.com/nanodevmc/oxDesktop)** · 10 stars · [v7.5.1](https://github.com/nanodevmc/oxDesktop/releases/latest) · 695 stable app package downloads · [CI success](https://github.com/nanodevmc/oxDesktop/actions/runs/53088024748) · [2027-01-01](https://github.com/nanodevmc/oxDesktop/commit/fe9ddef01be86c92c174df70ac8bcf7de9444817)
+**[oxDesktop](https://github.com/nanodevmc/oxDesktop)** · 10 stars · [v7.5.1](https://github.com/nanodevmc/oxDesktop/releases/latest) · 697 stable app package downloads · [CI success](https://github.com/nanodevmc/oxDesktop/actions/runs/53170335792) · [2027-01-01](https://github.com/nanodevmc/oxDesktop/commit/25adf932223d15cd3b24fb32ff71c53605eb528d)
 
-**[Caolis](https://github.com/nanodevmc/Caolis)** · 1 stars · [CI success](https://github.com/nanodevmc/Caolis/actions/runs/52512103653) · [2026-12-29](https://github.com/nanodevmc/Caolis/commit/fb2ecf9886053508b3bb70274fafe71edf8bd347)
+**[Caolis](https://github.com/nanodevmc/Caolis)** · 1 stars · [CI success](https://github.com/nanodevmc/Caolis/actions/runs/53170200435) · [2027-01-01](https://github.com/nanodevmc/Caolis/commit/7a75bd8a3ba03eaea67e9918dd86d70d8b3534b3)
 
-Code by language, excluding forks — C++ 86.3%, Python 7.1%, Go 1.8%, TypeScript 1.8%, Kotlin 0.7%, Objective-C++ 0.7%, CMake 0.6%.
+Code by language, excluding forks — C++ 84.9%, Python 8.6%, Go 1.8%, TypeScript 1.7%, Kotlin 0.7%, Objective-C++ 0.7%, CMake 0.6%.
 
 </details>
 

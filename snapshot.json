@@ -10,15 +10,15 @@
   "languages": [
     [
       "C++",
-      49433466
+      49491295
     ],
     [
       "Python",
-      4071289
+      4983683
     ],
     [
       "Go",
-      1020653
+      1039580
     ],
     [
       "TypeScript",
@@ -34,11 +34,11 @@
     ],
     [
       "CMake",
-      357185
+      359798
     ],
     [
       "Shell",
-      94802
+      95367
     ],
     [
       "CSS",
@@ -54,7 +54,7 @@
     ],
     [
       "PowerShell",
-      46258
+      46564
     ],
     [
       "Rust",
@@ -1356,7 +1356,7 @@
     ],
     [
       "2026-11-04",
-      "2"
+      "1"
     ],
     [
       "2026-11-05",
@@ -1460,7 +1460,7 @@
     ],
     [
       "2026-11-30",
-      "2"
+      "1"
     ],
     [
       "2026-12-01",
@@ -1480,11 +1480,11 @@
     ],
     [
       "2026-12-05",
-      "2"
+      "1"
     ],
     [
       "2026-12-06",
-      "4"
+      "3"
     ],
     [
       "2026-12-07",
@@ -1536,7 +1536,7 @@
     ],
     [
       "2026-12-19",
-      "2"
+      "1"
     ],
     [
       "2026-12-20",
@@ -1560,7 +1560,7 @@
     ],
     [
       "2026-12-25",
-      "3"
+      "2"
     ],
     [
       "2026-12-26",
@@ -1591,23 +1591,23 @@
       "1"
     ]
   ],
-  "total": 2727,
+  "total": 3129,
   "projects": {
     "oxDesktop": {
       "tag": "v7.5.1",
-      "downloads": 695,
+      "downloads": 697,
       "build": "success",
-      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/53088024748",
+      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/53170335792",
       "date": "2027-01-01",
-      "sha": "fe9ddef01be86c92c174df70ac8bcf7de9444817"
+      "sha": "25adf932223d15cd3b24fb32ff71c53605eb528d"
     },
     "Caolis": {
       "tag": null,
       "downloads": 0,
       "build": "success",
-      "run": "https://github.com/nanodevmc/Caolis/actions/runs/52512103653",
-      "date": "2026-12-29",
-      "sha": "fb2ecf9886053508b3bb70274fafe71edf8bd347"
+      "run": "https://github.com/nanodevmc/Caolis/actions/runs/53170200435",
+      "date": "2027-01-01",
+      "sha": "7a75bd8a3ba03eaea67e9918dd86d70d8b3534b3"
     }
   }
 }

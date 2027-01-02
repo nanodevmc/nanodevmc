@@ -1589,15 +1589,19 @@
     [
       "2027-01-01",
       "1"
+    ],
+    [
+      "2027-01-02",
+      "0"
     ]
   ],
   "total": 3145,
   "projects": {
     "oxDesktop": {
       "tag": "v7.5.1",
-      "downloads": 699,
+      "downloads": 702,
       "build": "success",
-      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/53213584947",
+      "run": "https://github.com/nanodevmc/oxDesktop/actions/runs/53236333612",
       "date": "2027-01-01",
       "sha": "e5e2f5d3f3633cc7ff07b6fc97ef3ea3135f1a93"
     },
